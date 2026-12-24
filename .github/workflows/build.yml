@@ -278,6 +278,12 @@ jobs:
               for k in ('kotlin','kotlinVersion','kotlin_version'):
                   t=re.sub(rf"""(?m)^({k}\s*=\s*["'])([^"']+)(["'])""",lambda m:m.group(1)+('.'.join(map(str,kotlin_min)) if vt(m.group(2))<kotlin_min else m.group(2))+m.group(3),t)
               catalog.write_text(t)
+         app=root/'app/build.gradle.kts'
+if app.exists():
+    t=app.read_text()
+    for old,new in [('compileSdkVersion','compileSdk'),('minSdkVersion','minSdk'),('targetSdkVersion','targetSdk'),('versionCode','versionCode'),('versionName','versionName')]:
+        t=re.sub(r'\b'+old+r'[ \t]+(?!=)',new+' = ',t)
+    app.write_text(t)
           print('Android Gradle toolchain dinormalisasi untuk Flutter 3.41.9.')
           PYCODE
 
