@@ -3,58 +3,49 @@ name: Build Flutter
 on:
   workflow_dispatch:
     inputs:
+      jobId:
+        required: false
+        type: string
+      userId:
+        required: false
+        type: string
+      payload:
+        required: false
+        type: string
       build_profile:
-        description: 'Build Profile'
-        required: true
+        required: false
         default: 'default'
-        type: choice
-        options:
-          - default
-          - dev
-          - release
+        type: string
       build_apk:
-        description: 'Build APK?'
         required: false
-        default: true
-        type: boolean
+        default: 'true'
+        type: string
       build_aab:
-        description: 'Build AAB?'
         required: false
-        default: true
-        type: boolean
-  push:
-    branches: [ main ]
+        default: 'true'
+        type: string
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
-
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-
-      - name: Get Dependencies
-        run: flutter pub get
-
       - name: Build Profile
-        run: bash scripts/build-profile.sh "${{ inputs.build_profile || 'default' }}"
-
+        run: bash scripts/build-profile.sh "${{ inputs.build_profile }}"
       - name: Upload APK
-        if: ${{ inputs.build_apk != false }}
         uses: actions/upload-artifact@v4
         with:
           name: app-release-apk
           path: build/app/outputs/flutter-apk/*.apk
-
       - name: Upload AAB
-        if: ${{ inputs.build_aab != false }}
         uses: actions/upload-artifact@v4
         with:
-          name: app-release
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/*.aab
