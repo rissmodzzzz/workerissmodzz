@@ -257,7 +257,7 @@ jobs:
           if not wrapper.exists(): raise SystemExit('::error::gradle-wrapper.properties tidak ditemukan.')
           data=wrapper.read_text(); found=re.search(r'distributionUrl=.*?gradle-(\d+\.\d+(?:\.\d+)?)-(?:all|bin)\.zip',data)
           if not found or vt(found.group(1))<gradle_min:
-              line=r'distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.0-all.zip'
+              line=r'distributionUrl=https\://services.gradle.org/distributions/gradle-8.14-all.zip'
               data=re.sub(r'(?m)^distributionUrl=.*$',line,data) if re.search(r'(?m)^distributionUrl=',data) else data.rstrip()+'\n'+line+'\n'
               wrapper.write_text(data)
           files=[root/n for n in ('settings.gradle','settings.gradle.kts','build.gradle','build.gradle.kts')]
